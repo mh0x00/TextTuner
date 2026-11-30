@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "DeepSeek Text Tuner",
+  "version": "1.0",
+  "description": "تنظیم و اصلاح متن در صفحه DeepSeek برای جلوگیری از به‌هم‌ریختگی فارسی/انگلیسی",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "deepseek-text-tuner@yourname.com"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://chat.deepseek.com/*"],
+      "js": ["content.js"]
+    }
+  ]
+}
