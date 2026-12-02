@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TextTuner</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="wrap" aria-labelledby="heading">
+    <h1 id="heading">تنظیم جهت صفحه</h1>
+    <p id="description">چیدمان و جهت متن سایت‌های هوش مصنوعی را معکوس کنید، بدون حذف امکانات اصلی صفحه.</p>
+    <label class="switch" title="فعال یا غیرفعال کردن افزونه">
+      <input id="toggle" type="checkbox" disabled role="switch" aria-label="معکوس‌سازی چیدمان" aria-describedby="description">
+      <span class="track" aria-hidden="true"><span class="thumb"></span></span>
+    </label>
+    <span id="status" class="sr-only" role="status" aria-live="polite"></span>
+  </main>
+  <script src="sites.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
