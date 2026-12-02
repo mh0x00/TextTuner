@@ -394,9 +394,13 @@
   }
   api.storage.local.get(key).then(v=>configure(v[key])).catch(console.error);
   api.storage.onChanged.addListener((changes,area)=>{if(area==='local'&&Object.hasOwn(changes,key)) configure(changes[key].newValue);});
-  api.runtime.onMessage.addListener(msg=>{
-    if(msg?.type==='tt2:diagnostic') return Promise.resolve({version:'2.6.0',host:location.hostname,viewport:[innerWidth,innerHeight],active,mode:current||'off',before:dsBaseline,after:dsSnapshot()});
-    if(msg?.type==='tt2:status') return Promise.resolve({active,mode:current||'off'});
-    if(msg?.type==='tt2:configure') {configure(msg.value); return Promise.resolve({ok:true,active});}
+  api.runtime.onMessage.addListener((msg, sender, sendResponse)=>{
+    let result;
+    if(msg?.type==='tt2:diagnostic') result={version:api.runtime.getManifest().version || '3.0.0',host:location.hostname,viewport:[innerWidth,innerHeight],active,mode:current||'off',before:dsBaseline,after:dsSnapshot()};
+    else if(msg?.type==='tt2:status') result={active,mode:current||'off'};
+    else if(msg?.type==='tt2:configure') {configure(msg.value); result={ok:true,active};}
+    else return;
+    if(typeof sendResponse==='function') {sendResponse(result); return;}
+    return Promise.resolve(result); // synthetic test harness
   });
 })();

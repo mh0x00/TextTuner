@@ -1,12 +1,17 @@
 {
   "manifest_version": 3,
   "name": "TextTuner – AI Layout Mirror",
-  "version": "2.6.0",
+  "version": "3.0.0",
   "description": "Reverse AI chat layouts while preserving text, controls and site functionality.",
   "browser_specific_settings": {
     "gecko": {
-      "id": "deepseek-text-tuner@yourname.com",
-      "strict_min_version": "128.0"
+      "id": "{3a43db90-ece0-42b9-87aa-9394d274e576}",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
     }
   },
   "permissions": [
@@ -50,7 +55,12 @@
   ],
   "action": {
     "default_title": "TextTuner",
-    "default_popup": "popup.html"
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png"
+    }
   },
   "content_scripts": [
     {
@@ -92,5 +102,13 @@
       ],
       "run_at": "document_idle"
     }
-  ]
+  ],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "64": "icons/icon-64.png",
+    "96": "icons/icon-96.png",
+    "128": "icons/icon-128.png"
+  }
 }

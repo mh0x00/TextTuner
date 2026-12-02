@@ -14,7 +14,8 @@ async function initialize(){
     known = isKnown(url);
     const stored = await api.storage.local.get(key);
     const mode = stored[key]?.mode || (known ? 'reverse' : 'off');
-    toggle.checked = mode !== 'off';
+    const permitted = await api.permissions.contains({origins:[patternFor(url)]});
+    toggle.checked = permitted && mode !== 'off';
     status.textContent = toggle.checked ? 'فعال' : 'غیرفعال';
     toggle.disabled = false;
   }catch(e){
@@ -38,18 +39,26 @@ async function apply(enabled){
         if(!registered.length) await api.scripting.registerContentScripts([{id,matches:[pattern],js:['content.js'],css:['mirror.css'],runAt:'document_idle',persistAcrossSessions:true}]);
       }
     }
+    const previous = await api.storage.local.get(key);
     await api.storage.local.set({[key]:{mode}});
     try{ await api.tabs.sendMessage(tab.id,{type:'tt2:configure',value:{mode}}); }
     catch(e){
       if(mode !== 'off'){
-        await api.scripting.insertCSS({target:{tabId:tab.id},files:['mirror.css']});
-        await api.scripting.executeScript({target:{tabId:tab.id},files:['content.js']});
+        try {
+          await api.scripting.insertCSS({target:{tabId:tab.id},files:['mirror.css']});
+          await api.scripting.executeScript({target:{tabId:tab.id},files:['content.js']});
+        } catch (error) {
+          if (previous[key]) await api.storage.local.set({[key]:previous[key]});
+          else await api.storage.local.remove(key);
+          throw error;
+        }
       }
     }
     status.textContent = enabled ? 'فعال' : 'غیرفعال';
   }catch(e){
     toggle.checked = !enabled;
     status.textContent = 'اعمال تنظیم ممکن نشد.';
+    toggle.parentElement.title = status.textContent;
   }finally{
     toggle.disabled = false;
   }
