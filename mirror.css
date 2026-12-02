@@ -1,13 +1,17 @@
+/* Layout only; no transforms on the document, no hidden elements. */
 :root:not([data-tt2-deepseek])[data-tt2-direction="rtl"] { direction: rtl !important; }
 :root:not([data-tt2-deepseek])[data-tt2-direction="ltr"] { direction: ltr !important; }
+/* Explicit direction on native site elements is respected. Keep mixed prose readable. */
 :root[data-tt2-direction] :where(p, li, blockquote, textarea, [contenteditable="true"]):not([dir]) { unicode-bidi: plaintext; }
 :root[data-tt2-direction] :where(pre, code, kbd, samp, .katex, .MathJax, mjx-container, [role="math"], [data-language], .monaco-editor, .cm-editor, .CodeMirror) { direction: ltr; unicode-bidi: isolate; text-align: left; }
 :root[data-tt2-direction] :where(input[type="email"], input[type="url"], input[type="tel"], input[type="number"]) { direction: ltr; unicode-bidi: isolate; }
+/* Only identified, physically anchored panels get these overrides. */
 :root[data-tt2-direction] [data-tt2-anchor="right"] { left: auto !important; right: var(--tt2-inset, 0px) !important; }
 :root[data-tt2-direction] [data-tt2-anchor="left"] { right: auto !important; left: var(--tt2-inset, 0px) !important; }
 :root[data-tt2-direction] [data-tt2-slide] { transform: var(--tt2-slide) !important; }
 :root[data-tt2-direction] [data-tt2-origin] { transform-origin: var(--tt2-origin) !important; }
 
+/* DeepSeek: native document direction, no global overflow or visibility changes. */
 :root[data-tt2-deepseek] [data-tt2-ds-row="row"] { flex-direction:row !important; }
 :root[data-tt2-deepseek] [data-tt2-ds-row="row-reverse"] { flex-direction:row-reverse !important; }
 :root[data-tt2-deepseek] [data-tt2-ds-align="flex-start"] { align-items:flex-start !important; }
@@ -33,16 +37,21 @@
 :root[data-tt2-deepseek] [data-tt2-ds-tooltip="left"] { right:auto !important; left:100% !important; margin-right:0 !important; margin-left:8px !important; }
 :root[data-tt2-deepseek] [data-tt2-ds-tooltip="right"] { left:auto !important; right:100% !important; margin-left:0 !important; margin-right:8px !important; }
 
+/* Keep the actual textarea's box and placeholder in its native direction.
+   Right-align the typed text without moving the site's editor internals. */
 :root[data-tt2-deepseek][data-tt2-direction="rtl"] textarea { direction:ltr !important; text-align:right !important; unicode-bidi:plaintext !important; }
 :root[data-tt2-deepseek][data-tt2-direction="rtl"] textarea::placeholder { direction:ltr; text-align:right; }
 
-
+/* Report-confirmed collapsed DeepSeek controls. Keep the shell's native
+   display, opacity, transforms and events. Anchor inward, not outside its
+   zero-width sidebar slot, after the shell reverses. */
 :root[data-tt2-deepseek] [data-tt2-ds-top-controls] {
   left:auto !important; right:16px !important;
   margin-left:0 !important; margin-right:0 !important;
 }
 
-
+/* DeepSeek history: keep the native LTR geometry; reverse the row once.
+   Preserve widths, clipping, text, hover states, and animation. */
 :root[data-tt2-deepseek][data-tt2-direction="rtl"] .b8812f16 {
   text-align: right;
 }
@@ -74,13 +83,15 @@
   left: 10px !important;
   right: auto !important;
 }
-
+/* Navigator previews follow the moved rail, without modifying any marker's
+   size, opacity, overflow, padding, hit area, or native hover animation. */
 :root[data-tt2-deepseek] [data-tt2-ds-tooltip] {
   text-align: start;
   unicode-bidi: plaintext;
 }
 
-
+/* V2.6: open DeepSeek sidebar header only. Separate logo and controls
+   without changing row order, button sizes, collapsed controls or history. */
 :root[data-tt2-deepseek][data-tt2-direction="rtl"] .b8812f16 ._262baab {
   column-gap: 8px !important;
 }
